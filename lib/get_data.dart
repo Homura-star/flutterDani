@@ -46,8 +46,7 @@ class _GetDataScreenState extends State<GetDataScreen> {
                 itemBuilder: (context, index) {
                   return ListTile(
                     leading: Image.network(data![index]['avatar']),
-                    title: Text("${data![index]['first_name']} "
-                        "${data![index]['last_name']}"),
+                    title: Text("${data![index]['first_name']} ${data![index]['last_name']}"),
                     subtitle: Text(data![index]['email']),
                   );
                 },

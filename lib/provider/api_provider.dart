@@ -3,12 +3,13 @@ import 'package:http/http.dart' as http;
 import '../model/popular_movies.dart';
 
 class ApiProvider {
-  String apiKey = 'YOUR_API_KEY_HERE'; // Ganti dengan API key Anda
-  String baseUrl = 'https://api.themoviedb.org/3';
+  final String apiKey = 'f1a286e68c2d52221f5f624e7ff604de';
+  final String baseUrl = 'https://api.themoviedb.org/3';
 
   Future<PopularMovies> getPopularMovies() async {
-    var url = Uri.parse('$baseUrl/movie/popular?api_key=$apiKey');
-    var response = await http.get(url);
+    final response = await http.get(
+      Uri.parse('$baseUrl/movie/popular?api_key=$apiKey'),
+    );
 
     if (response.statusCode == 200) {
       return PopularMovies.fromJson(jsonDecode(response.body));
